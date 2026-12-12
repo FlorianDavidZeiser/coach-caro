@@ -131,3 +131,30 @@ details.mitschrift-fb p { margin: 6px 0; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Porträt mit zwei Ebenen für weiche Übergänge zwischen Ausdrücken */
+.portraet { position: relative; }
+.portraet .ebene { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+.portraet .ebene.sichtbar { opacity: 1; }
+.portraet .ebene svg, .portraet .ebene img { width: 100%; height: 100%; display: block; object-fit: cover; }
+/* Zuhören: kaum sichtbares Atmen */
+.portraet.lebt .ebene.sichtbar { animation: atmenbild 5.5s ease-in-out infinite; }
+@keyframes atmenbild { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+
+/* Caro mit Porträt */
+.caro-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.caro-bild { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; }
+.caro-bild svg, .caro-bild img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.caro-kopf .caro-name { margin: 0; }
+.caro-gross { width: 88px; height: 88px; }
+.kurz { font-size: 19px; line-height: 1.55; margin: 6px 0 0; }
+.kurz span { opacity: .28; transition: opacity .6s ease; }
+.kurz span.gesagt { opacity: 1; }
+
+/* Feedback: Kurve zum Antippen */
+.kurve .punkt { cursor: pointer; }
+.kurve .punkt circle { transition: r .2s ease; }
+.kurve .punkt:hover circle, .kurve .punkt.aktiv circle { r: 7; }
+.moment { background: var(--papier); border: 1px solid var(--linie); border-radius: 12px; padding: 12px 16px; margin-top: 10px; line-height: 1.5; }
+.moment .zeit { font-size: 12px; color: var(--leise); }
+.moment .denkt { font-size: 17px; margin-top: 6px; }
