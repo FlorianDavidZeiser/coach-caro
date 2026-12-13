@@ -5,91 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Coach Caro</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%233c5a6e%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stil.css?v=343bcca129">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%232f4b5e%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css?v=8d882bd9d1">
 </head>
 <body data-ansicht="start">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spiel" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12.5 10v10l8-5Z" fill="currentColor"/></symbol>
+  <symbol id="i-ton" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="currentColor"/><path d="M10 13v4M13.3 10.5v9M16.7 12v6M20 13.5v3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.8" y="13" width="4.2" height="6.5" rx="1.6" fill="currentColor"/><rect x="17" y="13" width="4.2" height="6.5" rx="1.6" fill="currentColor"/><path d="M19 19.5c0 1.8-2 2.5-5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+
 <main id="app">
 
-  <!-- Start -->
+  <!-- Start: links Caro, rechts Zugangscode oder Fallauswahl -->
   <section id="start" class="ansicht">
-    <header class="kopf">
-      <h1>Coach Caro</h1>
-      <p class="unter">Schwierige Mitarbeitergespräche üben, mit Stimme.</p>
-    </header>
-    <form id="codeform" class="code" autocomplete="off">
-      <label for="code">Zugangscode</label>
-      <div class="zeile"><input id="code" name="code" inputmode="text" autocapitalize="off" spellcheck="false" required><button type="submit">Weiter</button></div>
-      <p id="codefehler" class="fehler" hidden>Der Code stimmt nicht.</p>
-    </form>
-    <div id="wahl" hidden>
-      <p id="begruessung" class="caro-satz"></p>
-      <div id="karten" class="karten"></div>
+    <aside class="caro-seite">
+      <p class="marke">Coach Caro<i>.</i></p>
+      <div class="sie">
+        <span class="kopfbild" data-caro></span>
+        <p><span class="wer">Caro, deine Trainerin</span><span class="unter">Übe ein schwieriges Mitarbeitergespräch. Du sprichst, und dein Gegenüber antwortet dir.</span></p>
+      </div>
+      <h1>Du sprichst einfach. Ich höre zu. Danach sage ich dir ehrlich, wie es war.</h1>
+      <ol class="schritte">
+        <li><span><b>Fall lesen.</b> Eine Minute.</span></li>
+        <li><span><b>Gespräch führen.</b> Etwa zehn Minuten, frei gesprochen.</span></li>
+        <li><span><b>Feedback lesen.</b> Auch, was dein Gegenüber dabei gedacht hat.</span></li>
+      </ol>
+      <p class="geraet"><svg><use href="#i-headset"/></svg><span>Am besten übst du am Rechner, mit <b>Headset</b> oder <b>Kopfhörer und Mikrofon</b>, in einem ruhigen Raum.</span></p>
+      <p class="recht">Das ist eine Demo mit erfundenen Fällen. Deine Sprache und der Text werden bei ElevenLabs und Anthropic verarbeitet, auch in den USA. Nenne bitte keine echten Namen und keine echten Fälle.</p>
+    </aside>
+
+    <div class="wahl-seite">
+      <form id="codeform" class="code" autocomplete="off">
+        <label for="code">Zugangscode</label>
+        <div class="zeile"><input id="code" name="code" inputmode="text" autocapitalize="off" spellcheck="false" required><button type="submit" class="haupt">Weiter</button></div>
+        <p id="codefehler" class="fehler" hidden>Der Code stimmt nicht. Bitte prüf die Eingabe.</p>
+      </form>
+      <div id="wahl" hidden></div>
+      <p class="recht unten">Das ist eine Demo mit erfundenen Fällen. Deine Sprache und der Text werden bei ElevenLabs und Anthropic verarbeitet, auch in den USA. Nenne bitte keine echten Namen und keine echten Fälle.</p>
     </div>
-    <p class="klein">Demo mit erfundenen Fällen. Sprache und Text werden bei ElevenLabs und Anthropic verarbeitet, auch in den USA. Bitte keine echten Namen und keine echten Fälle.</p>
   </section>
 
   <!-- Fallkarte -->
   <section id="fallkarte" class="ansicht" hidden>
     <button class="zurueck" data-zu="start" type="button">← Fälle</button>
-    <h2 id="fk-name"></h2>
-    <p class="art" id="fk-art"></p>
-    <dl class="karte">
-      <dt>Die Lage</dt><dd id="fk-lage"></dd>
-      <dt id="fk-fakten-titel" hidden>Deine Notizen</dt><dd id="fk-fakten-dd" hidden><ul id="fk-fakten" class="fakten"></ul></dd>
-      <dt>Die Einladung</dt><dd id="fk-einladung"></dd>
-      <dt>Dein Ziel</dt><dd id="fk-ziel"></dd>
-    </dl>
-    <p class="signale">Im Gespräch: <b>„Time-out“</b> für einen kurzen Hinweis von Caro, <b>„Stopp, Feedback“</b>, wenn du fertig bist. Beides geht auch per Knopf.</p>
-    <p class="klein">Am besten mit Kopfhörer. Das Mikrofon wird beim Start freigegeben.</p>
-    <button id="zum-termin" class="haupt" type="button">Zum Termin</button>
+    <div class="fk">
+      <div class="fk-kopf">
+        <span class="kopfbild gross" id="fk-bild"></span>
+        <p class="zweck" id="fk-zweck"></p>
+        <h2 id="fk-name"></h2>
+        <p class="art" id="fk-art"></p>
+        <div class="fk-ziel"><p class="wer">Dein Ziel</p><p id="fk-ziel"></p></div>
+        <button id="zum-termin" class="haupt start-knopf" type="button">Gespräch beginnen</button>
+        <p class="klein">Es klopft gleich an deiner Tür. Beim Start fragt dein Browser, ob er das Mikrofon nutzen darf.</p>
+      </div>
+      <dl class="karte">
+        <dt>Die Lage</dt><dd id="fk-lage"></dd>
+        <dt id="fk-fakten-titel" hidden>Deine Notizen</dt><dd id="fk-fakten-dd" hidden><ul id="fk-fakten" class="fakten"></ul></dd>
+        <dt>Der Termin</dt><dd id="fk-einladung" class="zitat-satz"></dd>
+        <dt>Im Gespräch</dt>
+        <dd><ul class="hinweise">
+          <li>Am besten mit Kopfhörer.</li>
+          <li>Sag <b>„Time-out“</b>, wenn du einen kurzen Hinweis von Caro möchtest.</li>
+          <li>Sag <b>„Stopp, Feedback“</b>, wenn du fertig bist. Beides geht auch per Knopf.</li>
+        </ul></dd>
+      </dl>
+    </div>
   </section>
 
   <!-- Gespräch -->
   <section id="raum" class="ansicht" hidden>
-    <div class="buehne">
-      <div id="ankuendigung" class="ankuendigung"></div>
-      <div id="portraet" class="portraet silhouette"></div>
-      <p id="raum-name" class="name"></p>
-      <div id="zeichen" class="zeichen" data-zustand="warten"><span></span><span></span><span></span></div>
-      <p id="zustandstext" class="zustandstext"></p>
-      <button id="herein" class="haupt herein" type="button" hidden>Herein</button>
-      <p id="herein-hilfe" class="klein hilfe" hidden>oder sag „Herein“</p>
+    <div class="raum-mitte">
+      <div class="buehne">
+        <div id="ankuendigung" class="ankuendigung"></div>
+        <div id="portraet" class="portraet silhouette"></div>
+        <p id="raum-name" class="name"></p>
+        <div id="zeichen" class="zeichen" data-zustand="warten"><span></span><span></span><span></span></div>
+        <p id="zustandstext" class="zustandstext"></p>
+        <button id="herein" class="haupt herein" type="button" hidden>Herein</button>
+        <p id="herein-hilfe" class="klein hilfe" hidden>oder sag „Herein“</p>
+      </div>
+
+      <div id="caro" class="caro" hidden>
+        <div class="caro-kopf"><span class="caro-bild" data-caro></span><p class="caro-name">Caro</p></div>
+        <p id="caro-text" class="caro-satz"></p>
+        <button id="weiter" class="haupt" type="button" hidden>Weiter</button>
+      </div>
+
+      <div id="mitschrift" class="mitschrift" hidden></div>
+
+      <nav class="steuer">
+        <div class="neben">
+          <button id="btn-notizen" type="button" class="leise">Notizen</button>
+          <button id="btn-mitschrift" type="button" class="leise">Mitschrift</button>
+        </div>
+        <div class="haupt-steuer">
+          <button id="btn-timeout" type="button" disabled>Time-out</button>
+          <button id="btn-feedback" type="button" class="ende" disabled>Stopp, Feedback</button>
+        </div>
+      </nav>
+      <p id="raumfehler" class="fehler" hidden></p>
+      <button id="raum-zurueck" type="button" class="leise" hidden>Zurück zur Fallkarte</button>
     </div>
-
-    <div id="caro" class="caro" hidden>
-      <div class="caro-kopf"><span class="caro-bild" data-caro></span><p class="caro-name">Caro</p></div>
-      <p id="caro-text" class="caro-satz"></p>
-      <button id="weiter" class="haupt" type="button" hidden>Weiter</button>
-    </div>
-
-    <div id="notizen" class="mitschrift notizen" hidden><p class="wer">Deine Notizen</p><ul id="notizen-liste" class="fakten"></ul></div>
-    <div id="mitschrift" class="mitschrift" hidden></div>
-
-    <nav class="steuer">
-      <button id="btn-timeout" type="button" disabled>Time-out</button>
-      <button id="btn-notizen" type="button" class="leise">Notizen</button>
-      <button id="btn-mitschrift" type="button" class="leise">Mitschrift</button>
-      <button id="btn-feedback" type="button" disabled>Stopp, Feedback</button>
-    </nav>
-    <p id="raumfehler" class="fehler" hidden></p>
-    <button id="raum-zurueck" type="button" class="leise" hidden>Zurück zur Fallkarte</button>
+    <div id="notizen" class="notizen" hidden><p class="wer">Deine Notizen</p><ul id="notizen-liste" class="fakten"></ul></div>
   </section>
 
   <!-- Feedback -->
   <section id="feedback" class="ansicht" hidden>
-    <div class="caro-kopf"><span class="caro-bild caro-gross" data-caro></span><div><p class="caro-name">Caro</p><p id="fb-kurz" class="kurz"></p></div></div>
+    <div class="caro-kopf fb-kopf"><span class="caro-bild caro-gross" data-caro></span><div><p class="caro-name">Caro</p><p id="fb-kurz" class="kurz"></p></div></div>
     <div id="fb-warten" class="warten"><div class="zeichen" data-zustand="denkt"><span></span><span></span><span></span></div><p>Caro liest das Gespräch …</p></div>
     <div id="fb-inhalt" hidden></div>
     <div class="fb-knoepfe" id="fb-knoepfe" hidden>
-      <button id="fb-hoeren" type="button">Noch einmal hören</button>
-      <button id="fb-laden" type="button">Als Text herunterladen</button>
-      <button id="fb-neu" class="haupt" type="button">Neue Übung</button>
+      <button id="fb-nochmal" class="haupt" type="button">Noch einmal mit …</button>
+      <button id="fb-neu" type="button">Anderer Fall</button>
+      <p class="links"><button id="fb-hoeren" type="button" class="link">Caro noch einmal hören</button><button id="fb-laden" type="button" class="link">Feedback herunterladen</button></p>
     </div>
   </section>
 
 </main>
 <script>window.COACH_CARO = {"worker":"https://coach-caro.florian-zeiser.workers.dev","bilder":{}};</script>
-<script src="app.js?v=b7d26ab688"></script>
+<script src="app.js?v=2e46ef2299"></script>
 </body>
 </html>
