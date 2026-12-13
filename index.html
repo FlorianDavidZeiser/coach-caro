@@ -36,7 +36,7 @@
     <p class="art" id="fk-art"></p>
     <dl class="karte">
       <dt>Die Lage</dt><dd id="fk-lage"></dd>
-      <dt id="fk-fakten-titel" hidden>Was du weißt</dt><dd id="fk-fakten-dd" hidden><ul id="fk-fakten" class="fakten"></ul></dd>
+      <dt id="fk-fakten-titel" hidden>Deine Notizen</dt><dd id="fk-fakten-dd" hidden><ul id="fk-fakten" class="fakten"></ul></dd>
       <dt>Die Einladung</dt><dd id="fk-einladung"></dd>
       <dt>Dein Ziel</dt><dd id="fk-ziel"></dd>
     </dl>
@@ -63,10 +63,12 @@
       <button id="weiter" class="haupt" type="button" hidden>Weiter</button>
     </div>
 
+    <div id="notizen" class="mitschrift notizen" hidden><p class="wer">Deine Notizen</p><ul id="notizen-liste" class="fakten"></ul></div>
     <div id="mitschrift" class="mitschrift" hidden></div>
 
     <nav class="steuer">
       <button id="btn-timeout" type="button" disabled>Time-out</button>
+      <button id="btn-notizen" type="button" class="leise">Notizen</button>
       <button id="btn-mitschrift" type="button" class="leise">Mitschrift</button>
       <button id="btn-feedback" type="button" disabled>Stopp, Feedback</button>
     </nav>
@@ -88,6 +90,6 @@
 
 </main>
 <script>window.COACH_CARO = {"worker":"https://coach-caro.florian-zeiser.workers.dev","bilder":{}};</script>
-<script src="app.js?v=46ed3a3f4b"></script>
+<script src="app.js?v=842540e5c6"></script>
 </body>
 </html>
