@@ -47,6 +47,8 @@ input { font: inherit; padding: 11px 12px; border: 1px solid var(--linie); borde
 .karte-fall b { font-weight: 600; }
 .karte-fall .art { color: var(--leise); font-size: 14px; }
 .karte-fall[disabled] { opacity: .55; }
+.karte-fall.empfohlen { border-color: var(--akzent, #b5643c); box-shadow: 0 0 0 1px var(--akzent, #b5643c); }
+.karte-fall .marke { font-size: 12px; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--akzent, #b5643c); color: #fff; vertical-align: 2px; }
 .karte-fall .folgt { font-size: 12px; color: var(--leise); margin-left: 6px; }
 
 /* Fallkarte */
