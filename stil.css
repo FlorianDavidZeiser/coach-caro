@@ -111,6 +111,7 @@ body[data-ansicht="raum"] .steuer button:not(:disabled):hover { border-color: va
 .umstaende { list-style: none; padding: 0; margin: 0 0 14px; }
 .umstaende li { border-left: 3px solid var(--linie); padding: 3px 0 3px 12px; margin: 6px 0; }
 .umstaende li.klar { border-color: var(--gut); }
+.umstaende li.teils { border-color: var(--warm); }
 .umstaende li span { color: var(--leise); }
 .besser { margin: 4px 0 0 15px; }
 .besser::before { content: "Besser: "; color: var(--gut); font-weight: 600; }
