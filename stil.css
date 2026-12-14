@@ -280,3 +280,27 @@ details.mitschrift-fb p { margin: 6px 0; line-height: 1.5; }
 .portraet .ebene svg, .portraet .ebene img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .portraet.lebt .ebene.sichtbar { animation: atmenbild 5.5s ease-in-out infinite; }
 @keyframes atmenbild { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+
+/* ---------- Runde 2: kleine Nachbesserungen ---------- */
+@keyframes atmen { 0%, 100% { opacity: .3; } 50% { opacity: .7; } }
+.zustandstext { opacity: .7; }
+.hilfe-weiter { margin: 8px 0 0; opacity: .7; }
+#fb-urteil { margin: 0 0 18px; }
+.caro-kopf.fb-kopf { align-items: flex-start; }
+.kurz span { opacity: .68; }
+.warten .klein { margin-top: 4px; }
+@media (max-width: 899px) {
+  .fk-kopf { display: contents; }
+  .karte { order: 1; }
+  .start-knopf { order: 2; margin-top: 16px; }
+  .klein-fall .kopfbild { grid-row: span 2; }
+  .klein-fall .haken { grid-column: 1 / -1; margin-top: 10px; }
+  .sie { margin: 18px 0 12px; }
+  .schritte { margin-top: 16px; }
+  .schritte li { padding: 8px 0; }
+  .geraet { margin-top: 16px; padding: 10px 14px; }
+}
+@media (max-width: 600px) {
+  .kurz { font-size: 17px; line-height: 1.5; }
+  .kurve text { font-size: 15px; }
+}
