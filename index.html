@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f6f4ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%232f4b5e%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stil.css?v=25935b6bad">
+<link rel="stylesheet" href="stil.css?v=bc4927267a">
 </head>
 <body data-ansicht="start">
 
@@ -23,33 +23,50 @@
 
 <main id="app">
 
-  <!-- Start: links Caro, rechts Zugangscode oder Fallauswahl -->
+  <!-- Start: drei Bänder untereinander. Auftakt mit Code, Ablauf mit Beispiel, Fälle -->
   <section id="start" class="ansicht">
-    <aside class="caro-seite">
+    <div class="band band-auftakt"><div class="innen">
       <p class="marke">Coach Caro<i>.</i></p>
-      <div class="sie">
-        <span class="kopfbild" data-caro></span>
-        <p><span class="wer">Caro, deine Trainerin</span><span class="unter">Übe ein schwieriges Mitarbeitergespräch. Dein Gegenüber antwortet dir mit eigener Stimme.</span></p>
+      <div class="auftakt">
+        <div class="sie">
+          <span class="kopfbild" data-caro></span>
+          <p><span class="wer">Caro, deine Trainerin</span><span class="unter">Übe ein schwieriges Mitarbeitergespräch. Dein Gegenüber antwortet dir mit eigener Stimme.</span></p>
+        </div>
+        <h1>Du sprichst einfach. Ich höre zu. Danach sage ich dir ehrlich, wie es war.</h1>
+        <form id="codeform" class="code" autocomplete="off">
+          <label for="code">Zugangscode</label>
+          <div class="zeile"><input id="code" name="code" inputmode="text" autocapitalize="off" spellcheck="false" required><button type="submit" class="haupt">Weiter</button></div>
+          <p id="codefehler" class="fehler" hidden>Der Code stimmt nicht. Bitte prüf die Eingabe.</p>
+        </form>
+        <p id="zu-faellen" class="drin" hidden><button type="button" class="link">Zu den Fällen ↓</button></p>
       </div>
-      <h1>Du sprichst einfach. Ich höre zu. Danach sage ich dir ehrlich, wie es war.</h1>
-      <ol class="schritte">
-        <li><span><b>Fall lesen.</b> Eine Minute.</span></li>
-        <li><span><b>Gespräch führen.</b> Etwa zehn Minuten, frei gesprochen.</span></li>
-        <li><span><b>Feedback lesen.</b> Auch, was dein Gegenüber dabei gedacht hat.</span></li>
-      </ol>
-      <p class="geraet"><svg><use href="#i-headset"/></svg><span>Am besten übst du am Rechner, mit <b>Headset</b> oder <b>Kopfhörer und Mikrofon</b>, in einem ruhigen Raum.</span></p>
-      <p class="recht">Das ist eine Demo mit erfundenen Fällen. Deine Sprache und der Text werden bei ElevenLabs und Anthropic verarbeitet, auch in den USA. Nenne bitte keine echten Namen und keine echten Fälle.</p>
-    </aside>
+    </div></div>
 
-    <div class="wahl-seite">
-      <form id="codeform" class="code" autocomplete="off">
-        <label for="code">Zugangscode</label>
-        <div class="zeile"><input id="code" name="code" inputmode="text" autocapitalize="off" spellcheck="false" required><button type="submit" class="haupt">Weiter</button></div>
-        <p id="codefehler" class="fehler" hidden>Der Code stimmt nicht. Bitte prüf die Eingabe.</p>
-      </form>
+    <div class="band band-ablauf"><div class="innen">
+      <h2>So läuft es ab</h2>
+      <ol class="schritte">
+        <li><b>Fall lesen</b><span>Eine Minute. Du erfährst, worum es geht und was dein Ziel ist.</span></li>
+        <li><b>Gespräch führen</b><span>Etwa zehn Minuten, frei gesprochen. Dein Gegenüber reagiert auf das, was du sagst.</span></li>
+        <li><b>Feedback lesen</b><span>Caro sagt dir, was gut war und was du anders sagen könntest.</span></li>
+      </ol>
+      <div class="beispiel">
+        <p class="vorher">Im Feedback siehst du auch, was dein Gegenüber bei deinen Sätzen gedacht hat:</p>
+        <div class="paar">
+          <p class="blase sagt"><span class="wer">Tobias sagt</span><b>„Okay.“</b></p>
+          <p class="blase denkt-blase"><span class="wer">Tobias denkt</span><b>„Dann war’s das wohl mit hier.“</b></p>
+        </div>
+      </div>
+      <p class="geraet"><svg><use href="#i-headset"/></svg><span>Am besten übst du am Rechner, mit <b>Headset</b> oder <b>Kopfhörer und Mikrofon</b>, in einem ruhigen Raum.</span></p>
+    </div></div>
+
+    <div class="band band-faelle"><div class="innen">
+      <h2>Wähle deinen Fall</h2>
       <div id="wahl" hidden></div>
-      <p class="recht unten">Das ist eine Demo mit erfundenen Fällen. Deine Sprache und der Text werden bei ElevenLabs und Anthropic verarbeitet, auch in den USA. Nenne bitte keine echten Namen und keine echten Fälle.</p>
-    </div>
+    </div></div>
+
+    <footer class="band band-fuss"><div class="innen">
+      <p class="recht">Das ist eine Demo mit erfundenen Fällen. Deine Sprache und der Text werden bei ElevenLabs und Anthropic verarbeitet, auch in den USA. Nenne bitte keine echten Namen und keine echten Fälle.</p>
+    </div></footer>
   </section>
 
   <!-- Fallkarte -->
@@ -132,6 +149,6 @@
 
 </main>
 <script>window.COACH_CARO = {"worker":"https://coach-caro.florian-zeiser.workers.dev","bilder":{}};</script>
-<script src="app.js?v=a0cc8d1b35"></script>
+<script src="app.js?v=0e4c1cf397"></script>
 </body>
 </html>

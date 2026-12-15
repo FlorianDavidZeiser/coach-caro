@@ -61,26 +61,43 @@ input:focus { outline: none; border-color: var(--akzent); }
 .caro-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
 .caro-satz { font-size: 17px; }
 
-/* ---------- Start ---------- */
-body[data-ansicht="start"] main { max-width: 1180px; }
+/* ---------- Start: drei Bänder ---------- */
+body[data-ansicht="start"] main { max-width: none; padding: 0; }
+.band { padding: 52px 22px; }
+.band .innen { max-width: 1040px; margin: 0 auto; }
+.band-auftakt { background: var(--hell); padding-top: 28px; }
+.band-ablauf { background: #e7ecee; }
+.band-faelle { background: #eee8de; }
+.band-faelle:has(#wahl[hidden]) { display: none; }
+.band-fuss { background: #eee8de; padding-top: 0; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.band-faelle:has(#wahl[hidden]) + .band-fuss { background: #e7ecee; padding-top: 0; }
 .marke { font-family: var(--serif); font-size: 20px; }
 .marke i { font-style: normal; color: var(--leise); }
-.sie { display: flex; align-items: center; gap: 14px; margin: 26px 0 16px; }
+.auftakt { max-width: 620px; margin-top: 44px; }
+.sie { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
 .sie .unter { display: block; font-size: 15px; color: var(--leise); line-height: 1.45; margin-top: 1px; }
 .sie .wer { color: var(--tinte); font-size: 15px; }
-.caro-seite h1 { font-size: clamp(27px, 7.2vw, 38px); line-height: 1.18; letter-spacing: -.2px; text-wrap: balance; }
-.schritte { list-style: none; padding: 0; margin: 20px 0 0; counter-reset: s; }
-.schritte li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; padding: 4px 0; font-size: 15.5px; color: var(--leise); }
-.schritte li::before { content: counter(s); font-family: var(--serif); font-size: 16px; }
-.schritte b { color: var(--tinte); font-weight: 600; }
-.geraet { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--leise); margin-top: 16px; }
-.geraet svg { width: 20px; height: 20px; flex: none; margin: 2px 6px 0 0; }
-.geraet b { font-weight: 400; }
-.caro-seite .recht { display: none; }
-.recht { font-size: 13px; line-height: 1.55; color: var(--leise); margin-top: 40px; }
-.wahl-seite { margin-top: 30px; }
+.auftakt h1 { font-size: clamp(30px, 7.6vw, 46px); line-height: 1.14; letter-spacing: -.3px; text-wrap: balance; }
+.code { margin-top: 34px; max-width: 470px; }
 .code label { display: block; font-size: 15px; color: var(--leise); margin: 0 0 10px 4px; }
 .zeile { display: flex; gap: 8px; }
+.drin { margin-top: 26px; }
+.drin .link { font-size: 16px; color: var(--akzent); }
+.band-ablauf h2 { font-size: clamp(26px, 6vw, 32px); margin-bottom: 26px; }
+.schritte { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 22px; }
+.schritte li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; column-gap: 6px; }
+.schritte li::before { content: counter(s); grid-row: span 2; font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--akzent); opacity: .55; }
+.schritte b { font-weight: 600; font-size: 16.5px; }
+.schritte span { color: var(--leise); font-size: 15.5px; }
+.beispiel { margin-top: 36px; }
+.beispiel .paar { margin-top: 14px; }
+.band-faelle h2 { font-size: clamp(26px, 6vw, 32px); margin-bottom: 26px; }
+.band-ablauf .sagt { background: var(--papier); border-color: transparent; }
+.band-ablauf .denkt-blase, .band-ablauf .denkt-blase::before, .band-ablauf .denkt-blase::after { background: #d3dde2; }
+.geraet { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--leise); margin-top: 34px; }
+.geraet svg { width: 20px; height: 20px; flex: none; margin: 2px 6px 0 0; }
+.geraet b { font-weight: 400; }
+.recht { font-size: 13px; line-height: 1.55; color: var(--leise); max-width: 620px; }
 #wahl { animation: ein .7s ease both; }
 
 .ueber { margin: 0 4px 12px; }
@@ -121,26 +138,24 @@ body[data-ansicht="start"] main { max-width: 1180px; }
 .ergebnis.ja { color: var(--gut); }
 
 @media (min-width: 900px) {
-  body[data-ansicht="start"] main { padding: 0 56px; }
-  /* Vor dem Code: eine ruhige Spalte in der Mitte. Danach: links Caro, rechts die Fälle. */
-  #start:has(#wahl[hidden]) { max-width: 470px; margin: 0 auto; padding: 44px 0 40px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
-  #start:has(#wahl[hidden]) .marke { position: absolute; top: 36px; left: 56px; }
-  #start:has(#wahl:not([hidden])) { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 660px); justify-content: space-between; gap: 72px; min-height: 100vh; }
-  #start:has(#wahl:not([hidden])) .caro-seite { position: sticky; top: 0; height: 100vh; min-height: 620px; padding: 36px 0; display: flex; flex-direction: column; }
-  #start:has(#wahl:not([hidden])) .sie { margin: auto 0 20px; }
+  .band { padding: 84px 56px; }
+  .band-auftakt { padding-top: 36px; min-height: 76vh; display: flex; flex-direction: column; }
+  .band-auftakt .innen { width: 100%; flex: 1; display: flex; flex-direction: column; }
+  .auftakt { margin: auto 0; padding: 40px 0; }
   .sie .kopfbild { width: 72px; height: 72px; }
-  .schritte { margin: 26px 0 0; }
-  #start:has(#wahl:not([hidden])) .geraet { margin: 20px 0 auto; }
-  #start:has(#wahl:not([hidden])) .caro-seite .recht { display: block; margin: 20px 0 0; font-size: 12.5px; }
-  #start:has(#wahl:not([hidden])) .wahl-seite > .recht { display: none; }
-  #start:has(#wahl:not([hidden])) .wahl-seite { margin: 0; padding: 48px 0; display: flex; flex-direction: column; justify-content: center; }
-  #start:has(#wahl[hidden]) .wahl-seite { margin-top: 36px; }
+  .schritte { grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .schritte li { grid-template-columns: 1fr; }
+  .schritte li::before { grid-row: auto; font-size: 44px; margin-bottom: 14px; }
+  .schritte b { font-size: 18px; }
+  .beispiel { margin-top: 52px; display: grid; grid-template-columns: minmax(0, 300px) auto; gap: 28px; align-items: center; }
+  .band-faelle #wahl { max-width: 760px; }
+  .beispiel .paar { margin-top: 0; }
+  .band-fuss { padding: 0 56px 48px; }
   .gross-fall { padding: 32px 36px 30px; }
   .gross-kopf, .klein-fall { grid-template-columns: 68px 1fr; }
   .gross-kopf .kopfbild, .klein-fall .kopfbild { width: 68px; height: 68px; }
   .haken { margin: 22px 0; }
   .paar { grid-template-columns: auto auto; justify-content: start; align-items: start; gap: 10px 14px; }
-  .vorher { grid-column: 1 / -1; }
   .paar .denkt-blase { margin: 22px 0 0; }
   .taten { margin-top: 26px; }
   .taten .haupt { flex: 0 0 auto; }
